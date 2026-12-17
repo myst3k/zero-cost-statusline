@@ -1,0 +1,21 @@
+[package]
+name = "zero-cost-statusline"
+version = "0.1.0"
+edition = "2024"
+description = "Claude Code status line in Rust: ccstatusline's powerline bar at a fraction of the CPU"
+license = "MIT"
+repository = "https://github.com/myst3k/zero-cost-statusline"
+readme = "README.md"
+
+[dependencies]
+serde_json = "1.0"
+sha1_smol = "1.0"
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[lints.rust]
+unsafe_code = "forbid"
